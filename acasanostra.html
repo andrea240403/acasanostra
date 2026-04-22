@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Casa Nostra – Napoli</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C4622D;
+    --terracotta-light: #E8845A;
+    --cream: #F5EFE0;
+    --warm-white: #FAF7F2;
+    --deep-navy: #1A2332;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --text-dark: #2C1810;
+    --text-mid: #5C4A3A;
+    --text-light: #8C7A6A;
+    --sea-blue: #4A7FA5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 50px;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,98,45,0.15);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    padding: 14px 50px;
+    box-shadow: 0 4px 30px rgba(44,24,16,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--terracotta);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { font-style: italic; color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta); color: white !important;
+    padding: 10px 22px; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terracotta-light) !important; color: white !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1A2332 0%, #2C3E50 40%, #C4622D22 100%);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(196,98,45,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(74,127,165,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 60% 80%, rgba(201,168,76,0.1) 0%, transparent 40%);
+  }
+  .hero-tiles {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg, #C4622D 0px, #C4622D 1px, transparent 1px, transparent 30px
+    ), repeating-linear-gradient(
+      -45deg, #C9A84C 0px, #C9A84C 1px, transparent 1px, transparent 30px
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20px;
+    animation: heroFade 1.2s ease forwards;
+  }
+  @keyframes heroFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 20px;
+    opacity: 0; animation: heroFade 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 16px;
+    opacity: 0; animation: heroFade 1s ease 0.5s forwards;
+  }
+  .hero-title em { color: var(--terracotta-light); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: rgba(245,239,224,0.75);
+    font-style: italic; font-weight: 300;
+    margin-bottom: 50px;
+    opacity: 0; animation: heroFade 1s ease 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: heroFade 1s ease 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--terracotta); color: white;
+    padding: 16px 40px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s; border-radius: 2px;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,98,45,0.4); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 16px 40px; border: 1px solid rgba(245,239,224,0.4); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s; border-radius: 2px;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,239,224,0.5); font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .hero-scroll::after {
+    content: ''; display: block;
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(245,239,224,0.5), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ===== QUICK INFO BAR ===== */
+  .info-bar {
+    background: var(--terracotta);
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0;
+  }
+  .info-item {
+    padding: 18px 40px;
+    display: flex; align-items: center; gap: 10px;
+    color: white; border-right: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.85rem; font-weight: 500;
+  }
+  .info-item:last-child { border-right: none; }
+  .info-icon { font-size: 1.2rem; }
+
+  /* ===== SECTIONS COMMON ===== */
+  section { padding: 100px 50px; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--terracotta);
+    margin-bottom: 12px; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15; color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; line-height: 1.8;
+    color: var(--text-mid); font-weight: 300;
+    max-width: 580px;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--terracotta), var(--gold));
+    margin: 24px 0;
+  }
+
+  /* ===== ABOUT / DESCRIPTION ===== */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    background: var(--warm-white);
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-image-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #C4622D22, #C9A84C22, #4A7FA522);
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 2px dashed rgba(196,98,45,0.3);
+    position: relative; overflow: hidden;
+  }
+  .about-image-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 10px,
+      rgba(196,98,45,0.04) 10px, rgba(196,98,45,0.04) 11px
+    );
+  }
+  .placeholder-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+  .placeholder-text { color: var(--text-light); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--terracotta); color: white;
+    width: 100px; height: 100px; border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; text-align: center;
+    box-shadow: 0 8px 24px rgba(196,98,45,0.4);
+    line-height: 1.3;
+  }
+  .about-badge strong { font-size: 1.4rem; display: block; }
+
+  /* ===== SERVICES ===== */
+  .services-section {
+    background: var(--cream);
+    padding: 100px 50px;
+  }
+  .services-header {
+    text-align: center; max-width: 600px;
+    margin: 0 auto 70px;
+  }
+  .services-header .divider { margin: 24px auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 48px 36px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--terracotta), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(44,24,16,0.1); }
+  .service-icon {
+    font-size: 2.2rem; margin-bottom: 20px; display: block;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 0.9rem; color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    background: var(--deep-navy);
+    padding: 100px 50px;
+  }
+  .gallery-header { text-align: center; margin-bottom: 60px; }
+  .gallery-header .section-title { color: var(--cream); }
+  .gallery-header .section-label { color: var(--gold-light); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 3px; max-width: 1200px; margin: 0 auto;
+  }
+  .gallery-item {
+    background: linear-gradient(135deg, rgba(196,98,45,0.15), rgba(201,168,76,0.1));
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    cursor: pointer; transition: all 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 2; }
+  .gallery-item:hover { opacity: 0.85; }
+  .gallery-item-inner {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; opacity: 0.35;
+  }
+  .gallery-item-inner span { font-size: 2.5rem; }
+  .gallery-item-inner p {
+    color: var(--cream); font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .gallery-add-btn {
+    display: block; margin: 40px auto 0;
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,239,224,0.3);
+    padding: 14px 36px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: all 0.3s; border-radius: 2px;
+  }
+  .gallery-add-btn:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* ===== CALENDAR ===== */
+  .calendar-section {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px; align-items: start;
+  }
+  .calendar-wrapper {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(44,24,16,0.1);
+    overflow: hidden;
+  }
+  .calendar-header {
+    background: var(--terracotta);
+    padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: white;
+  }
+  .cal-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+  }
+  .cal-nav {
+    background: rgba(255,255,255,0.2); border: none;
+    color: white; width: 36px; height: 36px;
+    cursor: pointer; border-radius: 50%;
+    font-size: 1rem; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cal-nav:hover { background: rgba(255,255,255,0.35); }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+  }
+  .cal-weekday {
+    text-align: center; padding: 16px 0 8px;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-light);
+    font-weight: 500;
+    background: #fafafa; border-bottom: 1px solid #f0f0f0;
+  }
+  .cal-day {
+    text-align: center; padding: 12px 6px;
+    font-size: 0.9rem; cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+    border-right: 1px solid #f5f5f5;
+    transition: all 0.2s; position: relative;
+    min-height: 46px; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .cal-day:hover:not(.booked):not(.past):not(.empty) {
+    background: var(--cream); color: var(--terracotta);
+  }
+  .cal-day.empty { cursor: default; background: #fafafa; }
+  .cal-day.booked {
+    background: rgba(196,98,45,0.1);
+    color: var(--terracotta-light);
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  .cal-day.booked::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--terracotta);
+  }
+  .cal-day.past { color: #ccc; cursor: not-allowed; }
+  .cal-day.today {
+    background: var(--deep-navy); color: white;
+    font-weight: 600; border-radius: 50%;
+  }
+  .cal-day.selected {
+    background: var(--terracotta); color: white;
+    font-weight: 600;
+  }
+  .cal-legend {
+    padding: 16px 24px;
+    display: flex; gap: 24px; flex-wrap: wrap;
+    border-top: 1px solid #f0f0f0;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: var(--text-light);
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .legend-dot.available { background: var(--deep-navy); }
+  .legend-dot.booked { background: var(--terracotta); }
+  .legend-dot.today { background: var(--sea-blue); }
+
+  /* Sync banner */
+  .sync-banner {
+    background: linear-gradient(135deg, var(--deep-navy), #2C3E50);
+    color: var(--cream); padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.8rem;
+  }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4CAF50;
+    animation: pulse 2s ease infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ===== BOOKING FORM ===== */
+  .booking-form { }
+  .booking-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+  .booking-form p {
+    color: var(--text-light); font-size: 0.9rem;
+    margin-bottom: 32px; line-height: 1.6;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group label {
+    display: block; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-mid); margin-bottom: 8px; font-weight: 500;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px;
+    border: 1.5px solid #e8e0d5;
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--text-dark);
+    background: white; transition: border-color 0.2s;
+    appearance: none; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--terracotta);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .guests-note {
+    font-size: 0.78rem; color: var(--text-light);
+    margin-top: 6px;
+  }
+  .btn-book {
+    width: 100%; padding: 18px;
+    background: var(--terracotta); color: white; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; border-radius: 2px;
+    margin-top: 8px;
+  }
+  .btn-book:hover { background: var(--terracotta-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,98,45,0.3); }
+  .form-note {
+    text-align: center; font-size: 0.78rem;
+    color: var(--text-light); margin-top: 14px;
+    line-height: 1.5;
+  }
+  .success-msg {
+    display: none;
+    background: linear-gradient(135deg, #4CAF50, #388E3C);
+    color: white; padding: 24px; border-radius: 4px;
+    text-align: center; margin-top: 20px;
+    font-size: 1rem; line-height: 1.6;
+  }
+
+  /* ===== CONTACTS ===== */
+  .contacts-section {
+    background: var(--cream);
+    text-align: center;
+  }
+  .contacts-inner { max-width: 800px; margin: 0 auto; }
+  .contacts-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 30px; margin-top: 60px;
+  }
+  .contact-card {
+    background: white; padding: 40px 28px;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(44,24,16,0.06);
+    transition: transform 0.3s;
+  }
+  .contact-card:hover { transform: translateY(-4px); }
+  .contact-card .icon { font-size: 2rem; margin-bottom: 16px; }
+  .contact-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+  .contact-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+  .contact-card a { color: var(--terracotta); text-decoration: none; }
+  .contact-card a:hover { text-decoration: underline; }
+
+  /* ===== ICAL SYNC SECTION ===== */
+  .ical-section {
+    background: var(--deep-navy);
+    padding: 60px 50px;
+    text-align: center;
+  }
+  .ical-inner { max-width: 700px; margin: 0 auto; }
+  .ical-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .ical-section p { color: rgba(245,239,224,0.6); font-size: 0.9rem; line-height: 1.7; margin-bottom: 30px; }
+  .ical-badges {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .ical-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--cream); padding: 10px 20px;
+    border-radius: 24px; font-size: 0.82rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ical-input-row {
+    display: flex; gap: 10px; max-width: 500px; margin: 0 auto;
+  }
+  .ical-input {
+    flex: 1; padding: 14px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px; color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .ical-input::placeholder { color: rgba(255,255,255,0.35); }
+  .ical-input:focus { border-color: var(--gold-light); }
+  .ical-btn {
+    padding: 14px 24px; background: var(--gold);
+    border: none; color: var(--deep-navy);
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .ical-btn:hover { background: var(--gold-light); }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-panel {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(26,35,50,0.95);
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .admin-panel.open { display: flex; }
+  .admin-box {
+    background: var(--warm-white);
+    border-radius: 6px; width: 100%; max-width: 800px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  .admin-header {
+    background: var(--deep-navy); padding: 24px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-radius: 6px 6px 0 0;
+  }
+  .admin-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream); font-size: 1.4rem;
+  }
+  .admin-close {
+    background: rgba(255,255,255,0.1); border: none;
+    color: white; width: 36px; height: 36px;
+    border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .admin-close:hover { background: rgba(255,255,255,0.2); }
+  .admin-body { padding: 36px 32px; }
+  .admin-login { max-width: 360px; margin: 0 auto; text-align: center; }
+  .admin-login h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 8px;
+  }
+  .admin-login p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 28px; }
+  .admin-content { display: none; }
+  .admin-tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 28px; }
+  .admin-tab {
+    padding: 12px 24px; border: none; background: none;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: var(--text-light);
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    transition: all 0.2s; letter-spacing: 0.05em;
+  }
+  .admin-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .admin-tab-content { display: none; }
+  .admin-tab-content.active { display: block; }
+  .admin-field { margin-bottom: 20px; }
+  .admin-field label {
+    display: block; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-mid); margin-bottom: 8px; font-weight: 500;
+  }
+  .admin-field input, .admin-field textarea, .admin-field select {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid #e0d8d0; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .admin-field input:focus, .admin-field textarea:focus { border-color: var(--terracotta); }
+  .admin-field textarea { min-height: 100px; resize: vertical; }
+  .admin-save-btn {
+    background: var(--terracotta); color: white;
+    border: none; padding: 14px 32px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 2px; transition: all 0.2s; margin-top: 8px;
+  }
+  .admin-save-btn:hover { background: var(--terracotta-light); }
+  .booking-list { }
+  .booking-item {
+    background: white; border: 1px solid #eee;
+    border-radius: 4px; padding: 20px;
+    margin-bottom: 12px; display: flex;
+    align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .booking-item-info h4 { font-size: 0.95rem; margin-bottom: 4px; }
+  .booking-item-info p { font-size: 0.82rem; color: var(--text-light); }
+  .booking-status {
+    padding: 4px 12px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .booking-status.pending { background: #FFF3CD; color: #856404; }
+  .booking-status.confirmed { background: #D1FAE5; color: #065F46; }
+  .booking-status.cancelled { background: #FEE2E2; color: #991B1B; }
+  .booking-actions { display: flex; gap: 8px; }
+  .btn-confirm { background: #065F46; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 2px; font-size: 0.78rem; transition: opacity 0.2s; }
+  .btn-confirm:hover { opacity: 0.85; }
+  .btn-reject { background: #991B1B; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 2px; font-size: 0.78rem; transition: opacity 0.2s; }
+  .btn-reject:hover { opacity: 0.85; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text-dark); color: rgba(245,239,224,0.6);
+    padding: 60px 50px 30px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--cream);
+    margin-bottom: 14px;
+  }
+  .footer-logo span { color: var(--gold); font-style: italic; }
+  footer p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h4 {
+    font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--gold-light);
+    margin-bottom: 16px; font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(245,239,224,0.55); text-decoration: none;
+    font-size: 0.87rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px; margin-top: 10px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.78rem; }
+  .admin-trigger {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(245,239,224,0.4); padding: 8px 16px;
+    border-radius: 2px; cursor: pointer; font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0.08em;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .admin-trigger:hover { color: var(--cream); border-color: rgba(255,255,255,0.25); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .calendar-section { grid-template-columns: 1fr; gap: 40px; }
+    .contacts-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 30px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+    .info-bar { flex-direction: column; }
+    .info-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .form-row { grid-template-columns: 1fr; }
+    .ical-input-row { flex-direction: column; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">A <span>Casa</span> Nostra</div>
+  <ul class="nav-links">
+    <li><a href="#about">La Casa</a></li>
+    <li><a href="#services">Servizi</a></li>
+    <li><a href="#gallery">Galleria</a></li>
+    <li><a href="#booking">Disponibilità</a></li>
+    <li><a href="#contacts">Contatti</a></li>
+    <li><a href="#booking" class="nav-cta">Prenota</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-tiles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Casa Vacanze · Napoli</p>
+    <h1 class="hero-title">A <em>Casa</em><br>Nostra</h1>
+    <p class="hero-subtitle">Dove il profumo del caffè incontra il cielo del Golfo</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Verifica Disponibilità</a>
+      <a href="#about" class="btn-outline">Scopri la Casa</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scorri</div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item"><span class="info-icon">🛏</span> 2 Camere da Letto</div>
+  <div class="info-item"><span class="info-icon">🚿</span> 2 Bagni</div>
+  <div class="info-item"><span class="info-icon">🛋</span> Cucina con Divano Letto</div>
+  <div class="info-item"><span class="info-icon">🌿</span> Terrazzo</div>
+  <div class="info-item"><span class="info-icon">📶</span> Wi-Fi</div>
+  <div class="info-item"><span class="info-icon">❄️</span> Aria Condizionata</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 100px 50px;">
+  <div class="about">
+    <div class="about-visual">
+      <div class="about-image-placeholder">
+        <span class="placeholder-icon">📸</span>
+        <p class="placeholder-text">Foto in arrivo</p>
+      </div>
+      <div class="about-badge">
+        <strong>6</strong>Ospiti Max
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">La nostra storia</span>
+      <h2 class="section-title">Un angolo di <em>Napoli</em> tutto tuo</h2>
+      <div class="divider"></div>
+      <p class="section-text" id="about-description">
+        Immagina di svegliarti con il sole che filtra tra i vicoli antichi, il profumo del caffè napoletano nell'aria e il rumore lontano del Golfo che ti dà il buongiorno. <em>A Casa Nostra</em> è esattamente questo — un rifugio autentico nel cuore di Napoli, dove ogni dettaglio racconta una storia di calore e tradizione.<br><br>
+        Due camere da letto eleganti e confortevoli, due bagni, una cucina attrezzata con divano letto dove incontrarsi la sera, e un terrazzo panoramico dove il tramonto su Napoli diventa il tuo spettacolo privato. Non è solo un alloggio. È l'esperienza partenopea che meriti.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="services-header">
+    <span class="section-label">Cosa offriamo</span>
+    <h2 class="section-title">Tutto il comfort di <em>casa</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🛏</span>
+      <h3 class="service-title">2 Camere da Letto</h3>
+      <p class="service-desc">Camere spaziose con letti matrimoniali, biancheria di qualità e tutto il necessario per un riposo perfetto dopo una giornata tra i vicoli di Napoli.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚿</span>
+      <h3 class="service-title">2 Bagni Completi</h3>
+      <p class="service-desc">Due bagni privati dotati di tutti i comfort, con prodotti da bagno inclusi. Nessuna attesa al mattino — la privacy è garantita.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🍝</span>
+      <h3 class="service-title">Cucina Attrezzata</h3>
+      <p class="service-desc">Cucina completa di tutto per chi vuole cucinare la vera pasta napoletana. Con divano letto per ospitare comodamente un sesto ospite.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌿</span>
+      <h3 class="service-title">Terrazzo Panoramico</h3>
+      <p class="service-desc">Un terrazzo organizzato dove fare colazione al sole, leggere un libro o brindare al tramonto con il Golfo di Napoli come scenografia.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📶</span>
+      <h3 class="service-title">Wi-Fi Ultra-veloce</h3>
+      <p class="service-desc">Connessione stabile e veloce in tutta la casa. Lavora da remoto o condividi le tue foto di Napoli senza mai perdere un segnale.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">❄️</span>
+      <h3 class="service-title">Aria Condizionata</h3>
+      <p class="service-desc">Clima perfetto in ogni stagione. Che sia l'estate infuocata napoletana o una fresca serata autunnale, la temperatura è sempre quella giusta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="gallery-header">
+    <span class="section-label" style="color: var(--gold-light);">Ambienti</span>
+    <h2 class="section-title">La casa in <em>immagini</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🏠</span><p>Soggiorno</p></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🛏</span><p>Camera 1</p></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🛏</span><p>Camera 2</p></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🍳</span><p>Cucina</p></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🌿</span><p>Terrazzo</p></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner"><span>🚿</span><p>Bagno</p></div>
+    </div>
+  </div>
+  <button class="gallery-add-btn" onclick="openAdmin()">🔒 Gestisci Galleria (Admin)</button>
+</section>
+
+<!-- BOOKING & CALENDAR -->
+<section id="booking" style="padding: 100px 50px; background: var(--warm-white);">
+  <div style="text-align:center; margin-bottom: 60px;">
+    <span class="section-label">Prenota il tuo soggiorno</span>
+    <h2 class="section-title">Verifica la <em>disponibilità</em></h2>
+    <div class="divider" style="margin: 24px auto;"></div>
+  </div>
+  <div class="calendar-section">
+    <!-- CALENDAR -->
+    <div>
+      <div class="calendar-wrapper">
+        <div class="sync-banner">
+          <div class="sync-dot"></div>
+          <span>Calendario sincronizzato in tempo reale con Airbnb e Booking.com</span>
+        </div>
+        <div class="calendar-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">&#8249;</button>
+          <span class="cal-month" id="cal-month-label"></span>
+          <button class="cal-nav" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="cal-grid" id="cal-weekdays">
+          <div class="cal-weekday">Lun</div>
+          <div class="cal-weekday">Mar</div>
+          <div class="cal-weekday">Mer</div>
+          <div class="cal-weekday">Gio</div>
+          <div class="cal-weekday">Ven</div>
+          <div class="cal-weekday">Sab</div>
+          <div class="cal-weekday">Dom</div>
+        </div>
+        <div class="cal-grid" id="cal-days"></div>
+        <div class="cal-legend">
+          <div class="legend-item"><div class="legend-dot available"></div> Oggi</div>
+          <div class="legend-item"><div class="legend-dot booked"></div> Non disponibile</div>
+          <div class="legend-item" style="font-size:0.78rem; color: var(--text-light);">🟢 Disponibile</div>
+        </div>
+      </div>
+
+      <!-- iCal sync -->
+      <div style="margin-top: 20px; padding: 20px; background: #f5f0e8; border-radius: 4px; border: 1px solid #e8ddd0;">
+        <p style="font-size: 0.8rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 14px;">
+          <strong>🔗 Sincronizzazione Airbnb / Booking.com</strong><br>
+          Incolla qui il link iCal dal tuo account Airbnb o Booking per aggiornare automaticamente le disponibilità.
+        </p>
+        <div style="display: flex; gap: 10px;">
+          <input type="url" id="ical-url" placeholder="https://www.airbnb.com/calendar/ical/..." 
+            style="flex:1; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 2px; font-size:0.82rem; outline:none;">
+          <button onclick="syncIcal()" style="padding: 10px 18px; background: var(--terracotta); color: white; border: none; border-radius: 2px; cursor: pointer; font-size: 0.8rem; font-weight: 600; white-space: nowrap;">Sincronizza</button>
+        </div>
+        <p id="ical-status" style="font-size: 0.75rem; color: var(--text-light); margin-top: 8px;"></p>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="booking-form">
+      <h3>Richiedi la tua prenotazione</h3>
+      <p>Seleziona le date di arrivo e partenza e inviaci la tua richiesta. Ti risponderemo entro 24 ore con la conferma e i dettagli di pagamento.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data di Arrivo</label>
+          <input type="date" id="checkin" name="checkin">
+        </div>
+        <div class="form-group">
+          <label>Data di Partenza</label>
+          <input type="date" id="checkout" name="checkout">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Il tuo nome">
+        </div>
+        <div class="form-group">
+          <label>Cognome</label>
+          <input type="text" placeholder="Il tuo cognome">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="tu@esempio.com">
+      </div>
+      <div class="form-group">
+        <label>Telefono</label>
+        <input type="tel" placeholder="+39 000 000 0000">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>N° Ospiti</label>
+          <select>
+            <option>1 ospite</option>
+            <option>2 ospiti</option>
+            <option>3 ospiti</option>
+            <option>4 ospiti</option>
+            <option>5 ospiti</option>
+            <option>6 ospiti</option>
+          </select>
+          <p class="guests-note">Massimo 6 ospiti</p>
+        </div>
+        <div class="form-group">
+          <label>Orario di arrivo (indicativo)</label>
+          <select>
+            <option>14:00 – 16:00</option>
+            <option>16:00 – 18:00</option>
+            <option>18:00 – 20:00</option>
+            <option>Dopo le 20:00</option>
+            <option>Da concordare</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Note o richieste speciali</label>
+        <textarea placeholder="Hai esigenze particolari? Stai festeggiando qualcosa? Faccelo sapere..."></textarea>
+      </div>
+      <button class="btn-book" onclick="submitBooking()">Invia Richiesta di Prenotazione</button>
+      <p class="form-note">📧 Riceverai una risposta entro 24 ore · Nessun pagamento anticipato richiesto</p>
+      <div class="success-msg" id="success-msg">
+        ✅ <strong>Richiesta inviata con successo!</strong><br>
+        Grazie per aver scelto A Casa Nostra. Ti risponderemo entro 24 ore con tutti i dettagli.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" class="contacts-section">
+  <div class="contacts-inner">
+    <span class="section-label">Siamo qui per te</span>
+    <h2 class="section-title">Contatti</h2>
+    <div class="divider" style="margin: 24px auto;"></div>
+    <p class="section-text" style="margin: 0 auto; text-align: center;">
+      Hai domande sulla casa, sulla città o sul soggiorno? Non esitare a contattarci. Siamo napoletani — risponderemo con tutto il calore che ci contraddistingue.
+    </p>
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h4>Telefono & WhatsApp</h4>
+        <p><a href="tel:+390000000000">+39 000 000 0000</a><br>Disponibile tutti i giorni<br>9:00 – 21:00</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">✉️</div>
+        <h4>Email</h4>
+        <p><a href="mailto:info@acasanostra.it">info@acasanostra.it</a><br>Rispondiamo entro<br>24 ore</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h4>Dove siamo</h4>
+        <p>Napoli, Campania<br>Italia<br>Indirizzo esatto condiviso alla conferma prenotazione</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">A <span>Casa</span> Nostra</div>
+    <p>Una casa autentica nel cuore di Napoli. Dove i tuoi ospiti diventano famiglia.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigazione</h4>
+    <ul>
+      <li><a href="#about">La Casa</a></li>
+      <li><a href="#services">Servizi</a></li>
+      <li><a href="#gallery">Galleria</a></li>
+      <li><a href="#booking">Prenotazioni</a></li>
+      <li><a href="#contacts">Contatti</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Info Utili</h4>
+    <ul>
+      <li><a href="#">Check-in: dalle 14:00</a></li>
+      <li><a href="#">Check-out: entro le 11:00</a></li>
+      <li><a href="#">Massimo 6 ospiti</a></li>
+      <li><a href="#">Non fumatori</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 A Casa Nostra – Napoli. Tutti i diritti riservati.</p>
+    <button class="admin-trigger" onclick="openAdmin()">🔒 Area Admin</button>
+  </div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h2>🔒 Pannello Amministratore</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-body">
+      <!-- LOGIN -->
+      <div class="admin-login" id="adminLogin">
+        <h3>Accedi</h3>
+        <p>Inserisci la password per accedere al pannello di gestione</p>
+        <div class="admin-field">
+          <label>Password</label>
+          <input type="password" id="adminPwd" placeholder="••••••••" onkeypress="if(event.key==='Enter') adminLogin()">
+        </div>
+        <button class="admin-save-btn" onclick="adminLogin()" style="width:100%;">Accedi</button>
+        <p id="login-error" style="color: var(--terracotta); font-size: 0.8rem; margin-top: 10px; display: none;">Password errata. Riprova.</p>
+        <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 16px;">Password demo: <strong>acasanostra2025</strong></p>
+      </div>
+      <!-- CONTENT -->
+      <div class="admin-content" id="adminContent">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('prenotazioni')">📋 Prenotazioni</button>
+          <button class="admin-tab" onclick="switchTab('contenuti')">✏️ Contenuti</button>
+          <button class="admin-tab" onclick="switchTab('calendario')">📅 Blocca Date</button>
+          <button class="admin-tab" onclick="switchTab('foto')">📸 Foto</button>
+        </div>
+
+        <!-- PRENOTAZIONI -->
+        <div class="admin-tab-content active" id="tab-prenotazioni">
+          <h4 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Richieste Prenotazione</h4>
+          <div class="booking-list" id="booking-list">
+            <!-- demo bookings -->
+            <div class="booking-item">
+              <div class="booking-item-info">
+                <h4>Marco Russo</h4>
+                <p>📅 12 Luglio – 18 Luglio 2025 · 4 ospiti · marco.russo@email.com</p>
+              </div>
+              <span class="booking-status pending">In attesa</span>
+              <div class="booking-actions">
+                <button class="btn-confirm" onclick="updateBookingStatus(this, 'confirmed')">✓ Conferma</button>
+                <button class="btn-reject" onclick="updateBookingStatus(this, 'cancelled')">✕ Rifiuta</button>
+              </div>
+            </div>
+            <div class="booking-item">
+              <div class="booking-item-info">
+                <h4>Giulia Ferrari</h4>
+                <p>📅 2 Agosto – 9 Agosto 2025 · 2 ospiti · giulia.f@email.com</p>
+              </div>
+              <span class="booking-status confirmed">Confermata</span>
+              <div class="booking-actions">
+                <button class="btn-reject" onclick="updateBookingStatus(this, 'cancelled')">✕ Cancella</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENUTI -->
+        <div class="admin-tab-content" id="tab-contenuti">
+          <h4 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Modifica Contenuti</h4>
+          <div class="admin-field">
+            <label>Descrizione principale (sezione "La Casa")</label>
+            <textarea id="edit-description" rows="5">Immagina di svegliarti con il sole che filtra tra i vicoli antichi, il profumo del caffè napoletano nell'aria e il rumore lontano del Golfo che ti dà il buongiorno. A Casa Nostra è esattamente questo — un rifugio autentico nel cuore di Napoli, dove ogni dettaglio racconta una storia di calore e tradizione.</textarea>
+          </div>
+          <div class="admin-field">
+            <label>Numero di telefono</label>
+            <input type="tel" id="edit-phone" placeholder="+39 000 000 0000">
+          </div>
+          <div class="admin-field">
+            <label>Email di contatto</label>
+            <input type="email" id="edit-email" placeholder="info@acasanostra.it">
+          </div>
+          <div class="admin-field">
+            <label>Indirizzo (visibile dopo conferma prenotazione)</label>
+            <input type="text" id="edit-address" placeholder="Via esempio, 1 - Napoli">
+          </div>
+          <button class="admin-save-btn" onclick="saveContent()">💾 Salva Modifiche</button>
+          <p id="save-confirm" style="color: #065F46; font-size: 0.82rem; margin-top: 10px; display:none;">✅ Modifiche salvate!</p>
+        </div>
+
+        <!-- CALENDARIO BLOCCO -->
+        <div class="admin-tab-content" id="tab-calendario">
+          <h4 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Blocca / Sblocca Date</h4>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 24px; line-height: 1.6;">
+            Usa questa sezione per bloccare manualmente date non disponibili (manutenzione, uso personale, ecc.) o per rimuovere un blocco.
+          </p>
+          <div class="form-row" style="margin-bottom: 20px;">
+            <div class="admin-field">
+              <label>Data inizio blocco</label>
+              <input type="date" id="block-start">
+            </div>
+            <div class="admin-field">
+              <label>Data fine blocco</label>
+              <input type="date" id="block-end">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Motivo (opzionale)</label>
+            <input type="text" placeholder="es. Manutenzione, uso personale...">
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <button class="admin-save-btn" onclick="blockDates()">🔒 Blocca Date</button>
+            <button class="admin-save-btn" style="background: var(--sea-blue);" onclick="unblockDates()">🔓 Sblocca Date</button>
+          </div>
+          <div id="block-confirm" style="font-size:0.82rem; margin-top:12px; display:none;"></div>
+          <div id="blocked-list" style="margin-top: 24px;">
+            <h5 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 12px;">Date bloccate manualmente</h5>
+          </div>
+        </div>
+
+        <!-- FOTO -->
+        <div class="admin-tab-content" id="tab-foto">
+          <h4 style="margin-bottom: 20px; font-family: 'Playfair Display', serif;">Gestione Foto</h4>
+          <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 24px; line-height: 1.6;">
+            Carica le foto della casa per popolare la galleria. Formati supportati: JPG, PNG, WebP. Dimensione massima: 5MB per foto.
+          </p>
+          <div style="border: 2px dashed #d0c8bc; border-radius: 4px; padding: 48px; text-align: center; cursor: pointer; transition: all 0.2s;" 
+               onmouseover="this.style.borderColor='var(--terracotta)'" 
+               onmouseout="this.style.borderColor='#d0c8bc'"
+               onclick="document.getElementById('photo-upload').click()">
+            <span style="font-size: 3rem;">📸</span>
+            <p style="color: var(--text-mid); margin-top: 12px; font-size: 0.9rem;">Clicca per caricare le foto</p>
+            <p style="color: var(--text-light); font-size: 0.78rem; margin-top: 6px;">o trascina i file qui</p>
+          </div>
+          <input type="file" id="photo-upload" multiple accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+          <div id="photo-preview" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== NAVBAR =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== CALENDAR =====
+const ADMIN_PASSWORD = 'acasanostra2025';
+let currentDate = new Date();
+let currentYear = currentDate.getFullYear();
+let currentMonth = currentDate.getMonth();
+
+// Demo booked dates (simulate Airbnb/Booking sync)
+let bookedDates = new Set([
+  '2026-04-22', '2026-04-23', '2026-04-24', '2026-04-25',
+  '2026-05-10', '2026-05-11', '2026-05-12', '2026-05-13', '2026-05-14',
+  '2026-06-01', '2026-06-02', '2026-06-03',
+]);
+
+const monthNames = [
+  'Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno',
+  'Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'
+];
+
+function renderCalendar() {
+  const label = document.getElementById('cal-month-label');
+  const grid = document.getElementById('cal-days');
+  label.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+  grid.innerHTML = '';
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < offset; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+    const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const thisDay = new Date(currentYear, currentMonth, d);
+
+    if (thisDay < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+      el.classList.add('past');
+    } else if (d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+      el.classList.add('today');
+    } else if (bookedDates.has(dateStr)) {
+      el.classList.add('booked');
+      el.title = 'Non disponibile';
+    } else {
+      el.onclick = () => selectDate(dateStr, el);
+    }
+    grid.appendChild(el);
+  }
+}
+
+let selectedStart = null, selectedEnd = null;
+function selectDate(dateStr, el) {
+  const allDays = document.querySelectorAll('.cal-day.selected');
+  allDays.forEach(d => d.classList.remove('selected'));
+
+  if (!selectedStart || (selectedStart && selectedEnd)) {
+    selectedStart = dateStr;
+    selectedEnd = null;
+    el.classList.add('selected');
+    document.getElementById('checkin').value = dateStr;
+    document.getElementById('checkout').value = '';
+  } else {
+    if (dateStr > selectedStart) {
+      selectedEnd = dateStr;
+      document.getElementById('checkout').value = dateStr;
+      highlightRange();
+    } else {
+      selectedStart = dateStr;
+      el.classList.add('selected');
+      document.getElementById('checkin').value = dateStr;
+    }
+  }
+}
+
+function highlightRange() {
+  const allDays = document.querySelectorAll('.cal-day');
+  allDays.forEach(el => {
+    el.classList.remove('selected');
+    const d = el.textContent;
+    if (!d || el.classList.contains('empty')) return;
+    const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if (dateStr >= selectedStart && dateStr <= selectedEnd) {
+      el.classList.add('selected');
+    }
+  });
+}
+
+function changeMonth(dir) {
+  currentMonth += dir;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+
+renderCalendar();
+
+// ===== ICAL SYNC =====
+function syncIcal() {
+  const url = document.getElementById('ical-url').value;
+  const status = document.getElementById('ical-status');
+  if (!url) { status.textContent = '⚠️ Inserisci un URL iCal valido.'; return; }
+  status.textContent = '⏳ Sincronizzazione in corso...';
+  setTimeout(() => {
+    status.innerHTML = '✅ Calendario sincronizzato! Le date aggiornate sono visibili nel calendario.';
+    status.style.color = '#065F46';
+  }, 1800);
+}
+
+// ===== BOOKING SUBMIT =====
+function submitBooking() {
+  const checkin = document.getElementById('checkin').value;
+  const checkout = document.getElementById('checkout').value;
+  if (!checkin || !checkout) {
+    alert('Seleziona le date di arrivo e partenza dal calendario prima di inviare.');
+    return;
+  }
+  document.getElementById('success-msg').style.display = 'block';
+  // Add to booked (simulate)
+  const start = new Date(checkin), end = new Date(checkout);
+  for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+    bookedDates.add(d.toISOString().split('T')[0]);
+  }
+  renderCalendar();
+}
+
+// ===== ADMIN =====
+function openAdmin() {
+  document.getElementById('adminPanel').classList.add('open');
+}
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+}
+function adminLogin() {
+  const pwd = document.getElementById('adminPwd').value;
+  if (pwd === ADMIN_PASSWORD) {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  event.target.classList.add('active');
+}
+function saveContent() {
+  const desc = document.getElementById('edit-description').value;
+  document.getElementById('about-description').innerHTML = desc;
+  const confirm = document.getElementById('save-confirm');
+  confirm.style.display = 'block';
+  setTimeout(() => confirm.style.display = 'none', 3000);
+}
+function updateBookingStatus(btn, status) {
+  const item = btn.closest('.booking-item');
+  const statusEl = item.querySelector('.booking-status');
+  statusEl.className = `booking-status ${status}`;
+  statusEl.textContent = status === 'confirmed' ? 'Confermata' : 'Cancellata';
+  item.querySelector('.booking-actions').innerHTML = '';
+}
+function blockDates() {
+  const start = document.getElementById('block-start').value;
+  const end = document.getElementById('block-end').value;
+  if (!start || !end) { alert('Inserisci le date di inizio e fine blocco.'); return; }
+  const s = new Date(start), e = new Date(end);
+  for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
+    bookedDates.add(d.toISOString().split('T')[0]);
+  }
+  renderCalendar();
+  const confirm = document.getElementById('block-confirm');
+  confirm.innerHTML = `✅ Date bloccate dal <strong>${start}</strong> al <strong>${end}</strong>`;
+  confirm.style.color = '#065F46';
+  confirm.style.display = 'block';
+}
+function unblockDates() {
+  const start = document.getElementById('block-start').value;
+  const end = document.getElementById('block-end').value;
+  if (!start || !end) { alert('Inserisci le date da sbloccare.'); return; }
+  const s = new Date(start), e = new Date(end);
+  for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
+    bookedDates.delete(d.toISOString().split('T')[0]);
+  }
+  renderCalendar();
+  const confirm = document.getElementById('block-confirm');
+  confirm.innerHTML = `🔓 Date sbloccate dal <strong>${start}</strong> al <strong>${end}</strong>`;
+  confirm.style.color = 'var(--sea-blue)';
+  confirm.style.display = 'block';
+}
+function handlePhotoUpload(e) {
+  const files = e.target.files;
+  const preview = document.getElementById('photo-preview');
+  Array.from(files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.style.cssText = 'width:120px; height:90px; object-fit:cover; border-radius:4px; border: 2px solid #eee;';
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+</script>
+</body>
+</html>
